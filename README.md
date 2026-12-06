@@ -24,4 +24,4 @@ mysql -u root -p --default-character-set=utf8mb4 < db/seed.sql
 ```bash
 npm start
 ```
-브라우저에서 `http://localhost:3000` 접속 후 회원가입(첫 가입자는 자동으로 `admin` 권한 부여)하여 사용합니다.
+브라우저에서 `http://15.164.102.39:3000/` 접속 후 회원가입(첫 가입자는 자동으로 `admin` 권한 부여)하여 사용합니다.
