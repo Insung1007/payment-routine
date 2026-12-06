@@ -1,0 +1,94 @@
+<%- include('partials/header') %>
+<div class="card">
+  <div class="row-gap" style="justify-content:space-between;">
+    <h2>지출·미사용 통계 (<%= monthStr %>)</h2>
+    <form method="GET" action="/stats" class="row-gap">
+      <input type="month" name="month" value="<%= monthStr %>" />
+      <button type="submit">조회</button>
+    </form>
+  </div>
+
+  <div class="grid-3" style="margin-top:14px;">
+    <div class="card" style="margin-bottom:0; background:#f9fafb;">
+      <div>월 환산 총 지출</div>
+      <div class="stat-num"><%= totalMonthlyEq.toLocaleString() %>원</div>
+    </div>
+    <div class="card" style="margin-bottom:0; background:#f9fafb;">
+      <div>미사용 비율 (건수 / 지출 비중)</div>
+      <div class="stat-num"><%= unusedItemRatio %>% / <%= unusedCostRatio %>%</div>
+      <div style="font-size:12px; color:#6b7280; margin-top:4px;">총 <%= items.length %>건 중 <%= unusedCount %>건 미사용</div>
+    </div>
+    <div class="card" style="margin-bottom:0; background:#fffbeb;">
+      <div>미사용 요금제 연간 낭비액</div>
+      <div class="stat-num" style="color:#b45309;"><%= unusedAnnualWaste.toLocaleString() %>원</div>
+      <div style="font-size:12px; color:#92400e; margin-top:4px;">월 <%= unusedMonthlySum.toLocaleString() %>원 기준</div>
+    </div>
+  </div>
+</div>
+
+<div class="card">
+  <h3>1. 카테고리별 월 환산 지출 비중</h3>
+  <% if (!categoryStats.length) { %>
+    <p>등록된 활성 정기결제가 없습니다.</p>
+  <% } else { %>
+    <table>
+      <thead>
+        <tr><th style="width:160px;">카테고리</th><th style="width:90px;">건수</th><th style="width:140px;">월 환산 금액</th><th style="width:90px;">비중</th><th>비율 그래프</th></tr>
+      </thead>
+      <tbody>
+        <% categoryStats.forEach(c => { %>
+          <tr>
+            <td><strong><%= c.category %></strong></td>
+            <td><%= c.count %>건</td>
+            <td><%= c.amount.toLocaleString() %>원</td>
+            <td><%= c.ratio %>%</td>
+            <td>
+              <div class="bar-wrap">
+                <div class="bar-fill" style="width:<%= c.ratio %>%;"></div>
+              </div>
+            </td>
+          </tr>
+        <% }) %>
+      </tbody>
+    </table>
+  <% } %>
+</div>
+
+<div class="card">
+  <h3>2. 안 쓰는 요금제 점검 및 낭비 통계</h3>
+  <p style="font-size:13px; color:#6b7280; margin-top:0;">이번 달에 사용하지 않은 요금제를 체크하면 미사용 비율과 연간 낭비 금액에 즉시 반영됩니다.</p>
+  <table>
+    <thead>
+      <tr><th>분류</th><th>서비스</th><th>요금제</th><th>월 환산</th><th>연간 낭비액</th><th>이번 달 사용 여부</th><th>해지 링크</th></tr>
+    </thead>
+    <tbody>
+      <% items.forEach(it => { %>
+        <tr>
+          <td><%= it.category %></td>
+          <td><%= it.service_name %></td>
+          <td><%= it.plan_name %></td>
+          <td><%= it.monthlyEq.toLocaleString() %>원</td>
+          <td><strong><%= it.annualWaste.toLocaleString() %>원</strong></td>
+          <td>
+            <form class="inline-form" action="/stats/toggle" method="POST">
+              <input type="hidden" name="recurring_payment_id" value="<%= it.id %>" />
+              <input type="hidden" name="month" value="<%= monthStr %>" />
+              <input type="hidden" name="used" value="<%= it.isUsed ? '0' : '1' %>" />
+              <button type="submit" class="<%= it.isUsed ? '' : 'btn-danger' %>">
+                <%= it.isUsed ? '사용 중 (클릭해 미사용)' : '안 씀 (클릭해 사용)' %>
+              </button>
+            </form>
+          </td>
+          <td>
+            <% if (it.cancel_url) { %>
+              <a href="<%= it.cancel_url %>" target="_blank" rel="noopener">해지 페이지</a>
+            <% } else { %>
+              -
+            <% } %>
+          </td>
+        </tr>
+      <% }) %>
+    </tbody>
+  </table>
+</div>
+<%- include('partials/footer') %>

@@ -1,0 +1,37 @@
+<%- include('partials/header') %>
+<div class="card">
+  <div class="row-gap" style="justify-content:space-between;">
+    <h2><%= year %>년 <%= month1 %>월 결제 달력</h2>
+    <div class="row-gap">
+      <a class="btn btn-secondary" href="/calendar?ym=<%= prevYm %>">이전 달</a>
+      <a class="btn btn-secondary" href="/calendar?ym=<%= nextYm %>">다음 달</a>
+    </div>
+  </div>
+  <p style="margin:8px 0 0; font-size:13px; color:#4b5563;">
+    달력에는 실제 결제일에 전액 표시되며, 월 환산 지출은 3·12개월 결제를 개월 수로 나눈 금액입니다.
+    <br /><strong>이번 달 실제 청구 합계:</strong> <%= monthCalendarChargeSum.toLocaleString() %>원 |
+    <strong>이번 달 환산 지출:</strong> <%= monthEquivalentSum.toLocaleString() %>원
+  </p>
+
+  <div class="cal-grid">
+    <% ['일','월','화','수','목','금','토'].forEach(w => { %>
+      <div class="cal-head"><%= w %></div>
+    <% }) %>
+
+    <% for (let e = 0; e < firstDow; e++) { %>
+      <div class="cal-cell cal-empty"></div>
+    <% } %>
+
+    <% for (let d = 1; d <= totalDays; d++) { %>
+      <div class="cal-cell">
+        <div class="cal-day"><%= d %>일</div>
+        <% dayEvents[d].forEach(ev => { %>
+          <div class="cal-item">
+            <%= ev.service_name %> (<%= Number(ev.price).toLocaleString() %>원)
+          </div>
+        <% }) %>
+      </div>
+    <% } %>
+  </div>
+</div>
+<%- include('partials/footer') %>

@@ -1,0 +1,92 @@
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  background: #f4f6f9;
+  color: #1f2937;
+}
+a { color: #2563eb; text-decoration: none; }
+a:hover { text-decoration: underline; }
+.nav {
+  background: #111827;
+  color: #fff;
+  padding: 12px 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.nav a { color: #e5e7eb; margin-right: 14px; font-size: 14px; }
+.container { max-width: 1080px; margin: 24px auto; padding: 0 16px; }
+.card {
+  background: #fff;
+  border-radius: 10px;
+  padding: 18px;
+  margin-bottom: 18px;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+}
+.grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; }
+.stat-num { font-size: 24px; font-weight: 700; margin-top: 6px; }
+.warn-box {
+  background: #fffbeb;
+  border: 1px solid #f59e0b;
+  color: #92400e;
+  padding: 12px 14px;
+  border-radius: 8px;
+  margin-bottom: 10px;
+}
+table { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 14px; }
+th, td { border-bottom: 1px solid #e5e7eb; padding: 9px 8px; text-align: left; }
+th { background: #f9fafb; font-weight: 600; }
+input, select, textarea {
+  padding: 8px 10px;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  font-size: 14px;
+}
+button, .btn {
+  display: inline-block;
+  padding: 8px 14px;
+  border: none;
+  border-radius: 6px;
+  background: #2563eb;
+  color: #fff;
+  font-size: 13px;
+  cursor: pointer;
+}
+.btn-danger { background: #dc2626; }
+.btn-secondary { background: #6b7280; }
+.cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; margin-top: 12px; }
+.cal-head { text-align: center; font-weight: 700; padding: 6px 0; font-size: 13px; }
+.cal-cell {
+  background: #fff;
+  border: 1px solid #e5e7eb;
+  border-radius: 6px;
+  min-height: 92px;
+  padding: 6px;
+  font-size: 12px;
+}
+.cal-empty { background: #f9fafb; border-style: dashed; }
+.cal-day { font-weight: 700; margin-bottom: 4px; }
+.cal-item {
+  background: #eff6ff;
+  color: #1e40af;
+  border-radius: 4px;
+  padding: 2px 5px;
+  margin-bottom: 3px;
+}
+.bar-wrap {
+  width: 100%;
+  background: #e5e7eb;
+  border-radius: 999px;
+  height: 10px;
+  overflow: hidden;
+}
+.bar-fill {
+  background: #2563eb;
+  height: 100%;
+  border-radius: 999px;
+}
+.inline-form { display: inline-block; margin: 0; }
+.row-gap { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }

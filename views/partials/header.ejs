@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>결제루틴 - 정기결제 관리</title>
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+<nav class="nav">
+  <div>
+    <strong style="margin-right:16px;">결제루틴</strong>
+    <% if (currentUser) { %>
+      <a href="/recurring/dashboard">대시보드</a>
+      <a href="/recurring/new">정기결제 등록</a>
+      <a href="/calendar">결제 달력</a>
+      <a href="/stats">지출·미사용 통계</a>
+      <% if (currentUser.role === 'admin') { %>
+        <a href="/admin">관리자</a>
+      <% } %>
+    <% } %>
+  </div>
+  <div>
+    <% if (currentUser) { %>
+      <span style="margin-right:10px; font-size:13px;"><%= currentUser.nickname %> (<%= currentUser.role %>)</span>
+      <form class="inline-form" action="/logout" method="POST">
+        <button type="submit" class="btn-secondary">로그아웃</button>
+      </form>
+    <% } else { %>
+      <a href="/login">로그인</a>
+      <a href="/register">회원가입</a>
+    <% } %>
+  </div>
+</nav>
+<div class="container">

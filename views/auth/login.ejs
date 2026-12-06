@@ -1,0 +1,18 @@
+<%- include('../partials/header') %>
+<div class="card" style="max-width:420px; margin:40px auto;">
+  <h2>결제루틴 로그인</h2>
+  <% if (error) { %><div class="warn-box"><%= error %></div><% } %>
+  <form action="/login" method="POST">
+    <div style="margin-bottom:12px;">
+      <label>이메일</label><br />
+      <input type="email" name="email" required style="width:100%;" />
+    </div>
+    <div style="margin-bottom:14px;">
+      <label>비밀번호</label><br />
+      <input type="password" name="password" required style="width:100%;" />
+    </div>
+    <button type="submit" style="width:100%;">로그인</button>
+  </form>
+  <p style="margin-top:14px; font-size:13px;">계정이 없나요? <a href="/register">회원가입</a> (첫 가입자는 자동으로 admin 권한 부여)</p>
+</div>
+<%- include('../partials/footer') %>

@@ -1,0 +1,94 @@
+<%- include('../partials/header') %>
+<div class="card" style="max-width:600px;">
+  <h2><%= item ? '정기결제 수정' : '정기결제 등록' %></h2>
+  <form action="<%= item ? '/recurring/' + item.id : '/recurring' %>" method="POST">
+    <div style="margin-bottom:12px;">
+      <label>요금제 선택</label><br />
+      <select name="plan_id" id="planSelect" required style="width:100%;">
+        <%
+          const groupedPlans = [];
+          const groupMap = new Map();
+          plans.forEach(p => {
+            if (!groupMap.has(p.category)) {
+              const arr = [];
+              groupMap.set(p.category, arr);
+              groupedPlans.push({ category: p.category, items: arr });
+            }
+            groupMap.get(p.category).push(p);
+          });
+        %>
+        <% groupedPlans.forEach(grp => { %>
+          <optgroup label="[<%= grp.category %>]">
+            <% grp.items.forEach(p => {
+              const selected = item && item.plan_id === p.id ? 'selected' : '';
+            %>
+              <option value="<%= p.id %>" data-price="<%= p.list_price %>" data-cycle="<%= p.cycle_months %>" <%= selected %>>
+                [<%= p.service_name %>] <%= p.name %> (정가 <%= Number(p.list_price).toLocaleString() %>원 / <%= p.cycle_months %>개월)
+              </option>
+            <% }) %>
+          </optgroup>
+        <% }) %>
+      </select>
+    </div>
+
+    <div style="margin-bottom:12px;">
+      <label>실제 청구 금액 (원 — 달러/할인가 직접 입력 가능)</label><br />
+      <input type="number" name="price" id="priceInput" value="<%= item ? item.price : '' %>" required style="width:100%;" />
+    </div>
+
+    <div style="margin-bottom:12px;">
+      <label>결제 주기 (개월)</label><br />
+      <select name="cycle_months" id="cycleSelect" style="width:100%;">
+        <option value="1" <%= item && item.cycle_months === 1 ? 'selected' : '' %>>1개월</option>
+        <option value="3" <%= item && item.cycle_months === 3 ? 'selected' : '' %>>3개월</option>
+        <option value="12" <%= item && item.cycle_months === 12 ? 'selected' : '' %>>12개월</option>
+      </select>
+    </div>
+
+    <div style="margin-bottom:12px;">
+      <label>결제일 (1~31일, 없는 달은 말일 적용)</label><br />
+      <input type="number" name="billing_day" min="1" max="31" value="<%= item ? item.billing_day : 1 %>" required style="width:100%;" />
+    </div>
+
+    <div style="margin-bottom:12px;">
+      <label>시작일</label><br />
+      <input type="date" name="start_date" value="<%= item ? item.start_date_str : new Date().toISOString().slice(0,10) %>" required style="width:100%;" />
+    </div>
+
+    <div style="margin-bottom:12px;">
+      <label>선택 혜택 서비스명 (예: 네이버 멤버십 택1 시 넷플릭스 / 스포티파이 / Xbox Game Pass)</label><br />
+      <input type="text" name="picked_svc" value="<%= item && item.picked_svc ? item.picked_svc : '' %>" placeholder="해당 없으면 비워두세요" style="width:100%;" />
+    </div>
+
+    <div style="margin-bottom:14px;">
+      <label>상태</label><br />
+      <select name="status" style="width:100%;">
+        <option value="active" <%= !item || item.status === 'active' ? 'selected' : '' %>>active</option>
+        <option value="paused" <%= item && item.status === 'paused' ? 'selected' : '' %>>paused</option>
+        <option value="canceled" <%= item && item.status === 'canceled' ? 'selected' : '' %>>canceled</option>
+      </select>
+    </div>
+
+    <button type="submit"><%= item ? '수정 저장' : '등록하기' %></button>
+    <a class="btn btn-secondary" href="/recurring/dashboard">취소</a>
+  </form>
+</div>
+
+<script>
+  const planSelect = document.getElementById('planSelect');
+  const priceInput = document.getElementById('priceInput');
+  const cycleSelect = document.getElementById('cycleSelect');
+  planSelect.addEventListener('change', () => {
+    const opt = planSelect.options[planSelect.selectedIndex];
+    if (!priceInput.value || confirm('선택한 요금제 정가와 주기로 자동 입력할까요?')) {
+      priceInput.value = opt.dataset.price;
+      cycleSelect.value = opt.dataset.cycle;
+    }
+  });
+  if (!priceInput.value && planSelect.options.length) {
+    const opt = planSelect.options[0];
+    priceInput.value = opt.dataset.price;
+    cycleSelect.value = opt.dataset.cycle;
+  }
+</script>
+<%- include('../partials/footer') %>

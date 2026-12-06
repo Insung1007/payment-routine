@@ -1,0 +1,21 @@
+<%- include('../partials/header') %>
+<div class="card" style="max-width:420px; margin:40px auto;">
+  <h2>결제루틴 회원가입</h2>
+  <% if (error) { %><div class="warn-box"><%= error %></div><% } %>
+  <form action="/register" method="POST">
+    <div style="margin-bottom:12px;">
+      <label>이메일</label><br />
+      <input type="email" name="email" required style="width:100%;" />
+    </div>
+    <div style="margin-bottom:12px;">
+      <label>닉네임</label><br />
+      <input type="text" name="nickname" required style="width:100%;" />
+    </div>
+    <div style="margin-bottom:14px;">
+      <label>비밀번호 (4자 이상)</label><br />
+      <input type="password" name="password" minlength="4" required style="width:100%;" />
+    </div>
+    <button type="submit" style="width:100%;">가입하기</button>
+  </form>
+</div>
+<%- include('../partials/footer') %>
